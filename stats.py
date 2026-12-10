@@ -6,7 +6,7 @@ def revenue_by_day(orders):
     """Виторг за днями тижня: {"пт": 860.0, ...}. Лише дні, у які були чеки."""
     revenue_by_day = {}
     for order in orders:
-        revenue_by_day[day_name(order.timestamp)] = revenue_by_day.get(day_name(order.timestamp), 0) + order.total_bill
+        revenue_by_day[day_name(order.timestamp)] = round(revenue_by_day.get(day_name(order.timestamp), 0) + order.total_bill, 2)
 
     return revenue_by_day
 

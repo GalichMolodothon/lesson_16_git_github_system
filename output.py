@@ -4,7 +4,9 @@ import json
 
 def save_json(report, path):
     """Записує звіт у JSON: кирилиця як є (ensure_ascii=False), відступ 2."""
-    raise NotImplementedError("задача 6: напиши save_json()")
+    print(path)
+    with open(path, "w", encoding="utf-8", indent=2) as file:
+        json.dump(report, file, ensure_ascii=False, indent=4)
 
 
 def format_report(report):
@@ -18,4 +20,7 @@ def format_report(report):
 
     Порожні значення (None, порожній словник) — символ "—".
     """
+    print()
+    print(report)
+
     raise NotImplementedError("задача 6: напиши format_report()")
