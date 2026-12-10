@@ -938,4 +938,5 @@ flowchart TD
 | Задача | Файл | Хто |
 |---|---|---|
 | 1 | rules.py | Оксана |
+| 2 | parsing.py | Sasha |
 | 4 | stats.py | Тарас |
