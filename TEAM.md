@@ -939,4 +939,5 @@ flowchart TD
 |---|---|---|
 | 1 | rules.py | Оксана |
 | 2 | parsing.py | Sasha |
+| 3 | loading.py | Sasha |
 | 4 | stats.py | Тарас |
