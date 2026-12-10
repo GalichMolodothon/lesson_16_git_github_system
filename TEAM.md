@@ -942,4 +942,4 @@ flowchart TD
 | 3 | loading.py | Sasha |
 | 4 | stats.py | Тарас |
 | 5 | report.py | Sasha |
-
+| 6 | output.py | Sasha |

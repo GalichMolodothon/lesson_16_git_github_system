@@ -4,9 +4,8 @@ import json
 
 def save_json(report, path):
     """Записує звіт у JSON: кирилиця як є (ensure_ascii=False), відступ 2."""
-    print(path)
-    with open(path, "w", encoding="utf-8", indent=2) as file:
-        json.dump(report, file, ensure_ascii=False, indent=4)
+    with open(path, "w", encoding="utf-8") as file:
+        json.dump(report, file, ensure_ascii=False, indent=2)
 
 
 def format_report(report):
@@ -20,7 +19,22 @@ def format_report(report):
 
     Порожні значення (None, порожній словник) — символ "—".
     """
-    print()
-    print(report)
+    by_day = report.get("by_day") or {}
+    by_meal = report.get("by_meal") or {}
+    best_day = report.get("best_day")
+    best_day_str = "—" if best_day is None else best_day
 
-    raise NotImplementedError("задача 6: напиши format_report()")
+    formatted_by_day = (
+            ", ".join(f"{day} {amount:.2f}" for day, amount in by_day.items()) or "—"
+    )
+    formatted_by_meal = (
+            ", ".join(f"{meal} {count}" for meal, count in by_meal.items()) or "—"
+    )
+
+    return (
+        f"Чеків: {report['orders']}, пропущено рядків: {report['skipped']}\n"
+        f"Виторг: {report['revenue']:.2f} грн, середній чек: {report['average']:.2f} грн\n"
+        f"Найкращий день: {best_day_str}\n"
+        f"За днями: {formatted_by_day}\n"
+        f"За прийомом їжі: {formatted_by_meal}"
+    )
